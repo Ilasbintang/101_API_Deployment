@@ -9,4 +9,13 @@ port: process.env.DB_PORT,
 dialect: process.env.DB_DIALECT
 }
 
+const production = {
+    use_env_variable: "POSTGRES_URL",
+    dialect:"postgres",
+    dialectOptions: {
+        ssl: {
+            require: true,
+        }
+    }
+}    
 module.exports = { development };
